@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Hub | Eriansius Erdian</title>
+    <!-- Mengambil Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Mengambil FontAwesome untuk Ikon Keren -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS RESET & VARIABLE --- */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --primary-color: #0ea5e9;
+            --instagram-color: #e1306c;
+            --spotify-color: #1ed760;
+            --letterboxd-color: #ff8000;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav .nav-links a:hover, nav .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem 2rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 85vh;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        /* --- SOCIAL HUB GRID --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        /* Hover effects kustom */
+        .card.instagram:hover {
+            transform: translateY(-8px);
+            border-color: var(--instagram-color);
+            box-shadow: 0 10px 25px rgba(225, 48, 108, 0.15);
+        }
+        .card.instagram i { color: var(--instagram-color); }
+
+        .card.spotify:hover {
+            transform: translateY(-8px);
+            border-color: var(--spotify-color);
+            box-shadow: 0 10px 25px rgba(30, 215, 96, 0.15);
+        }
+        .card.spotify i { color: var(--spotify-color); }
+
+        .card.letterboxd:hover {
+            transform: translateY(-8px);
+            border-color: var(--letterboxd-color);
+            box-shadow: 0 10px 25px rgba(255, 128, 0, 0.15);
+        }
+        .card.letterboxd i { color: var(--letterboxd-color); }
+
+        .card.linkedin:hover {
+            transform: translateY(-8px);
+            border-color: #0077b5;
+            box-shadow: 0 10px 25px rgba(0, 119, 181, 0.15);
+        }
+        .card.linkedin i { color: #0077b5; }
+
+        .card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .go-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--bg-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #05070f;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .hero { flex-direction: column; text-align: center; justify-content: center; gap: 3rem; padding-top: 3rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="logo">ERIZENTHUB</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#explore" class="nav-item">Explore</a></li>
+            <li><a href="#kontak" class="nav-item">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Halo, Saya <br><span>Eriansius Erdian</span></h1>
+                <p>Selamat datang di ruang digital saya. Di sini Anda bisa mengintip isi pikiran saya melalui musik yang saya dengarkan, film yang saya tonton, maupun keseharian saya.</p>
+                <a href="#explore" class="btn"><i class="fa-solid fa-compass"></i> Jelajahi Isi Hub</a>
+            </div>
+        </section>
+
+        <!-- Bagian Sosial Media Hub -->
+        <section id="explore" style="margin-top: 5rem; padding-top: 2rem;">
+            <h2 class="section-title">Nongkrong Di Sini</h2>
+            <div class="grid">
+                
+                <!-- Card Instagram -->
+                <a href="https://www.instagram.com/erianss.e?igsh=dTY3ajB3dTN2dnE4" target="_blank" class="card-link">
+                    <div class="card instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                        <h3>Instagram</h3>
+                        <p>Tempat saya membagikan momen personal, fotografi amatir, dan cerita harian singkat.</p>
+                        <span class="go-link">Follow @erianss.e <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <!-- Card Spotify -->
+                <a href="https://open.spotify.com/user/31tqfg7ipocrbss7q376fjhgpu44?si=WvA00OtFTnOAbWgJAD7C6g&utm_source=copy-link&sci=spotify%3Acard-config%3A2JfrWekTyGGHFHOEz65VgV" target="_blank" class="card-link">
+                    <div class="card spotify">
+                        <i class="fa-brands fa-spotify"></i>
+                        <h3>Spotify Station</h3>
+                        <p>Mari dengarkan apa yang sedang berputar di telinga saya. Berisi playlist kurasi pribadi untuk segala suasana.</p>
+                        <span class="go-link">Dengarkan Lagu <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <!-- Card Letterboxd -->
+                <a href="https://boxd.it/losZT" target="_blank" class="card-link">
+                    <div class="card letterboxd">
+                        <i class="fa-solid fa-film"></i>
+                        <h3>Letterboxd</h3>
+                        <p>Ulasan jujur, daftar film favorit, dan catatan sinematik dari semua film yang telah saya tonton.</p>
+                        <span class="go-link">Lihat Watchlist <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <!-- Card LinkedIn -->
+                <a href="https://www.linkedin.com/in/eriansius-erdian-ba7a1b418?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="card-link">
+                    <div class="card linkedin">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p>Hubungi saya untuk peluang kerja, kolaborasi, atau sekadar ingin berkenalan.</p>
+                        <span class="go-link">Lihat Profil <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Bagian Kontak -->
+        <section id="kontak" style="margin-top: 8rem; padding-top: 2rem;">
+            <h2 class="section-title">Mari Bicara</h2>
+            <div class="contact-wrapper">
+                
+                <div class="contact-info">
+                    <h3>Ada Pesan Rahasia?</h3>
+                    <p>Punya rekomendasi lagu bagus, film seru, atau sekadar ingin menyapa? Ketikkan sesuatu di sini, saya akan membacanya.</p>
+                    
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>eriansius21@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+62 821 5868 7698</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Sambas, Kalimantan Barat, Indonesia</span>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <!-- GANTI 'ISI_LINK_FORMSPREE_KAMU_DISINI' DENGAN LINK DARI FORMSPREE -->
+                    <form action="ISI_LINK_FORMSPREE_KAMU_DISINI" method="POST" id="proForm">
+                        <div class="form-group">
+                            <input type="text" name="Nama Pengirim" id="nama" class="form-control" placeholder="Nama Kamu" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="Email Pengirim" id="email" class="form-control" placeholder="Alamat Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="Isi Pesan" id="pesan" class="form-control" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Kirim Pesan</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Eriansius Erdian. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Modern Backend Fetch -->
+    <script>
+        const form = document.getElementById('proForm');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const nama = document.getElementById('nama').value;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Animasi Tombol saat Loading
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+            btn.disabled = true;
+
+            // Kirim data ke Formspree backend
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert(`Pesanmu aman, ${nama}! Sudah langsung terkirim ke Gmail Eriansius. Terima kasih sudah menyapa!`);
+                    form.reset();
+                } else {
+                    alert("Waduh, gagal kirim. Pastikan Link Formspree sudah dipasang dengan benar!");
+                }
+            })
+            .catch(error => {
+                alert("Ada gangguan jaringan, gagal mengirim pesan.");
+            })
+            .then(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+
+        // Efek Scroll Navigasi
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
